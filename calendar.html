@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ปฏิทินกิจกรรม - วิทยาลัยเทคนิคนางรอง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div><strong>ปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</strong></div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span id="user-display">กำลังโหลดข้อมูลผู้ใช้...</span>
+      <button class="btn btn-danger" onclick="logout()">ออกจากระบบ</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <div class="calendar-header">
+        <div>
+          <h2 style="margin: 0; color: var(--primary-green);">ปฏิทินกิจกรรมประจำเดือน</h2>
+          <small style="color: #6b7280;">คลิกที่ชื่อกิจกรรมในช่องวันที่เพื่อดูรายละเอียดและกดเข้าร่วมกิจกรรม</small>
+        </div>
+        <div class="calendar-nav">
+          <button class="btn btn-outline" onclick="changeMonth(-1)">&lt; เดือนก่อนหน้า</button>
+          <h2 id="current-month-year">...</h2>
+          <button class="btn btn-outline" onclick="changeMonth(1)">เดือนถัดไป &gt;</button>
+          <button class="btn" onclick="goToToday()">วันนี้</button>
+        </div>
+      </div>
+
+      <!-- ส่วนหัววันในสัปดาห์ -->
+      <div class="calendar-grid" style="margin-bottom: 6px;">
+        <div class="calendar-day-name">อาทิตย์</div>
+        <div class="calendar-day-name">จันทร์</div>
+        <div class="calendar-day-name">อังคาร</div>
+        <div class="calendar-day-name">พุธ</div>
+        <div class="calendar-day-name">พฤหัสบดี</div>
+        <div class="calendar-day-name">ศุกร์</div>
+        <div class="calendar-day-name">เสาร์</div>
+      </div>
+
+      <!-- ตารางช่องวันที่ของปฏิทิน -->
+      <div id="calendar-days" class="calendar-grid"></div>
+    </div>
+  </div>
+
+  <!-- หน้าต่าง Modal แสดงรายละเอียดกิจกรรมและปุ่มกดเข้าร่วม -->
+  <div id="activity-modal" class="modal-overlay hidden" onclick="closeModalOnOutside(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">ชื่อกิจกรรม</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">วันที่จัดกิจกรรม:</span> <span id="modal-date">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">สถานที่:</span> <span id="modal-location">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">สถานะกิจกรรม:</span> <span id="modal-status" class="badge">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">รายละเอียด:</span>
+        <p id="modal-desc" style="margin: 0.3rem 0 0; color: #374151;">-</p>
+      </div>
+      <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 1.25rem 0;">
+      <div id="modal-action-area" style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <span id="join-status-text" style="font-size: 0.9rem; font-weight: 600;"></span>
+        <button id="join-btn" class="btn">เข้าร่วมกิจกรรม</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

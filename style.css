@@ -1,0 +1,203 @@
+:root {
+  --primary-green: #0f6b38;
+  --dark-green: #094724;
+  --light-green: #e8f5ee;
+  --accent-green: #16a34a;
+  --white: #ffffff;
+  --text-dark: #1f2937;
+  --border-color: #d1d5db;
+}
+
+* { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+body { margin: 0; background-color: #f3f4f6; color: var(--text-dark); }
+
+.navbar {
+  background-color: var(--primary-green);
+  color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-top: 4px solid var(--primary-green);
+  margin-bottom: 1.5rem;
+}
+
+.tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--light-green); }
+.tab-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #6b7280;
+}
+.tab-btn.active { color: var(--primary-green); border-bottom: 3px solid var(--primary-green); }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.form-group input, .form-group select {
+  width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 6px;
+}
+
+.btn {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border: none;
+  padding: 0.7rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn:hover { background-color: var(--dark-green); }
+.btn-full { width: 100%; }
+.btn-danger { background-color: #dc2626; padding: 0.5rem 1rem; }
+.btn-danger:hover { background-color: #b91c1c; }
+.btn-outline {
+  background-color: var(--white);
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+  padding: 0.45rem 0.9rem;
+}
+.btn-outline:hover { background-color: var(--light-green); }
+.btn-joined {
+  background-color: #059669;
+  color: white;
+}
+.btn-joined:hover { background-color: #dc2626; }
+
+/* Calendar Grid Styles */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.calendar-nav { display: flex; align-items: center; gap: 0.75rem; }
+.calendar-nav h2 { margin: 0; color: var(--primary-green); min-width: 180px; text-align: center; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.calendar-day-name {
+  background-color: var(--primary-green);
+  color: var(--white);
+  text-align: center;
+  padding: 0.6rem 0.2rem;
+  font-weight: bold;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.calendar-cell {
+  min-height: 110px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.calendar-cell.empty { background-color: #f9fafb; border-color: #e5e7eb; }
+.calendar-cell.today { border: 2px solid var(--primary-green); background-color: #f0fdf4; }
+
+.day-number {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #374151;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.today-tag {
+  font-size: 0.7rem;
+  background: var(--primary-green);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.event-chip {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  border-left: 3px solid var(--primary-green);
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  line-height: 1.25;
+}
+.event-chip:hover {
+  background-color: #d1fae5;
+  transform: translateY(-1px);
+}
+.event-chip.joined {
+  background-color: #dcfce7;
+  border-left-color: #059669;
+  font-weight: 600;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.modal-box {
+  background: var(--white);
+  border-radius: 10px;
+  max-width: 480px;
+  width: 100%;
+  padding: 1.75rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  border-top: 5px solid var(--primary-green);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.modal-header h3 { margin: 0; color: var(--primary-green); font-size: 1.25rem; }
+.close-btn {
+  background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #6b7280; line-height: 1;
+}
+.detail-row { margin-bottom: 0.75rem; font-size: 0.95rem; }
+.detail-label { font-weight: bold; color: #4b5563; }
+
+.badge {
+  padding: 0.25rem 0.6rem; border-radius: 12px; font-size: 0.85rem;
+  background-color: var(--light-green); color: var(--primary-green); font-weight: bold;
+}
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  .calendar-cell { min-height: 80px; padding: 4px; }
+  .event-chip { font-size: 0.72rem; padding: 3px 4px; }
+}
